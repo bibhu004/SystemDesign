@@ -23,7 +23,7 @@ public class PaymentGatewayConfig {
         return paymentGatewayConfig;
     }
 
-    //private constructor
+    //private constructorw
     private PaymentGatewayConfig(PaymentBuilder builder){
         this.merchandId = builder.merchandId;
         this.apiKey = builder.apiKey;
