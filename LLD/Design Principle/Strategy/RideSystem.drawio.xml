@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="KNwOTirr3jI85_tNycR7">
+    <mxGraphModel dx="1414" dy="743" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="qyBjZpwF7bEzPO95_85v-3" edge="1" parent="1" source="qyBjZpwF7bEzPO95_85v-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="qyBjZpwF7bEzPO95_85v-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-5" edge="1" parent="1" source="qyBjZpwF7bEzPO95_85v-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="qyBjZpwF7bEzPO95_85v-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="User&lt;div&gt;Name&lt;/div&gt;&lt;div&gt;number&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="160" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Passenger" vertex="1">
+          <mxGeometry height="60" width="120" x="80" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-26" edge="1" parent="1" source="qyBjZpwF7bEzPO95_85v-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="qyBjZpwF7bEzPO95_85v-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Driver&lt;div&gt;Status (Active, inactive, onRide)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="260" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-27" edge="1" parent="1" source="qyBjZpwF7bEzPO95_85v-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="qyBjZpwF7bEzPO95_85v-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Vehicle&lt;div&gt;number&lt;/div&gt;&lt;div&gt;type&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="640" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-16" edge="1" parent="1" source="qyBjZpwF7bEzPO95_85v-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="qyBjZpwF7bEzPO95_85v-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-29" edge="1" parent="1" source="qyBjZpwF7bEzPO95_85v-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.75;entryDx=0;entryDy=0;" target="qyBjZpwF7bEzPO95_85v-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="User Service&lt;div&gt;FetchOption(source, dest)&lt;br&gt;&lt;div&gt;BookRide(source, dest, vehiche type)&lt;/div&gt;&lt;/div&gt;&lt;div&gt;Payment(price, rideId)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="230" x="100" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Pricing service&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;map&amp;lt;VehicleType, Price&amp;gt; CalculaePrice&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="190" x="125" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="DriverService&lt;div&gt;&lt;div&gt;updateDrivers()&lt;/div&gt;&lt;/div&gt;&lt;div&gt;DriverAcceptance(rideId)&lt;/div&gt;&lt;div&gt;RideCompleted(rideId)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="190" x="490" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Ride&lt;div&gt;From&lt;/div&gt;&lt;div&gt;To&lt;/div&gt;&lt;div&gt;Status&lt;/div&gt;&lt;div&gt;Assigned Driver&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="120" x="650" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-18" edge="1" parent="1" source="qyBjZpwF7bEzPO95_85v-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="qyBjZpwF7bEzPO95_85v-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-20" edge="1" parent="1" source="qyBjZpwF7bEzPO95_85v-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="qyBjZpwF7bEzPO95_85v-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Ride Service&lt;div&gt;FetchPricePerVehicleType()&lt;/div&gt;&lt;div&gt;initiateRideBooking()&lt;/div&gt;&lt;div&gt;RideCompletion()&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="190" x="410" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-21" edge="1" parent="1" source="qyBjZpwF7bEzPO95_85v-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.395;entryY=0.933;entryDx=0;entryDy=0;entryPerimeter=0;" target="qyBjZpwF7bEzPO95_85v-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-22" edge="1" parent="1" source="qyBjZpwF7bEzPO95_85v-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.905;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="qyBjZpwF7bEzPO95_85v-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-23" edge="1" parent="1" source="qyBjZpwF7bEzPO95_85v-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.317;entryY=-0.03;entryDx=0;entryDy=0;entryPerimeter=0;" target="qyBjZpwF7bEzPO95_85v-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="qyBjZpwF7bEzPO95_85v-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="PaymentStubs" vertex="1">
+          <mxGeometry height="60" width="120" x="60" y="540" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
