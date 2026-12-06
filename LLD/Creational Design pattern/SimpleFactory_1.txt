@@ -1,0 +1,68 @@
+//Payment Processing system
+
+
+Interface PaymentMethod{
+
+	public void process(PayDetails payDetails);
+	
+}
+
+
+class UPI implements PaymentMethod{
+
+	@Override
+	public void process(PayDetails payDetails){
+		S.O.P("UPI payment processing");
+	}
+}
+
+class Card implements PaymentMethod{
+
+	@Override
+	public void process(PayDetails payDetails){
+		S.O.P("Card payment processing");
+	}
+}
+
+
+abstract class PaymentFactory{
+
+	PaymentMethod paymentMethod;
+ 
+	public abstract PaymentMethod getConcreteClass();
+	
+	public void pay(PayDetails payDetails){
+		paymentMethod = getConcreteClass();
+		paymentMethod.process(payDetails);
+	}
+}
+
+
+class UPIPayment extends PaymentFactory{
+
+	
+	@Override
+	public PaymentMethod getConcreteClass(){
+		paymentMethod = new UPI();
+		return paymentMethod;
+	}
+}
+
+class CardPayment extends PaymentFactory{
+	
+	@Override
+	public PaymentMethod getConcreteClass(){
+		paymentMethod = new Card();
+		return paymentMethod;
+	}
+	
+}
+
+
+class PaymentService{
+
+	public void makePayment(PayDetails payDetails){
+		PaymentFactory upiPayment = new UPIPayment();
+		upiPayment.pay(payDetails);
+	}
+}
