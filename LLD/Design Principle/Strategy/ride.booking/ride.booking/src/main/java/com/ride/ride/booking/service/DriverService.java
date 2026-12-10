@@ -1,10 +1,10 @@
 package com.ride.ride.booking.service;
 
-import java.lang.reflect.AccessFlag.Location;
+import com.ride.ride.booking.model.Location;
 
 public class DriverService {
 
-        public void markAvailable(String driverId) {
+    public void markAvailable(String driverId) {
         // update status
     }
 
@@ -20,9 +20,9 @@ public class DriverService {
     }
 
     public void acceptRide(
-        String rideId,
-        String driverId) {
-    
-    //   ...
+            String rideId,
+            String driverId) {
+
+        // ...
     }
 }

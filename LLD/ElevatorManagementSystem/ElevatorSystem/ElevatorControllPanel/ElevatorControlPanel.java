@@ -1,7 +1,7 @@
 public class ElevatorControlPanel {
-    ElevatorController elevatorController;
+    ElevatorControlService elevatorController;
 
-    public ElevatorControlPanel(ElevatorController elevatorController) {
+    public ElevatorControlPanel(ElevatorControlService elevatorController) {
         this.elevatorController = elevatorController;
     }
 

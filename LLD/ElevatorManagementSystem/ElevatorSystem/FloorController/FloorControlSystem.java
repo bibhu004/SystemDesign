@@ -6,8 +6,8 @@ public class FloorControlSystem {
         this.elevatorControlService = elevatorControlService;
     }
 
-    public boolean hallPress(Direction direction, int floors) {
-        return elevatorControlService.elevatorCall(direction, floors);
+    public boolean hallPress(Direction direction, int reqFloor) {
+        return elevatorControlService.elevatorCall(direction, reqFloor);
     }
 
 }

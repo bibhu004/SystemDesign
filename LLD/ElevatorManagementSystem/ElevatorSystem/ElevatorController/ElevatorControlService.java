@@ -15,36 +15,26 @@ public class ElevatorControlService {
         this.floors = floors;
     }
 
-    public boolean elevatorCall(Direction direction, int reqFloor) {
-        if (reqFloor > floors || reqFloor < 0)
-            return false;
-        int min_diff = Integer.MAX_VALUE;
-        Elevator idleElevator;
-
+    public Elevator getElevatorById(int id) {
         for (Elevator ele : elevators) {
-            if (ele.getDirection() == direction || ele.getState() == State.HALT) {
-                int diff = Math.abs(ele.getCurrFloor() - reqFloor);
-                if (diff < min_diff) {
-                    min_diff = diff;
-                    idleElevator = ele;
-                }
-            }
+            if (ele.getEid() == id)
+                return ele;
+        }
+        return null;
+    }
+
+    public boolean elevatorCall(Direction direction, int reqFloor) {
+        if (reqFloor < 0 || reqFloor > floors) {
+            return false;
         }
 
-        if (idleElevator == null) {
-            int min_Pending_req = Integer.MAX_VALUE;
+        Elevator elevator = selectElevator(direction, reqFloor);
 
-            for (Elevator ele : elevators) {
-                Direction dir = ele.getDirection();
-                int pendingReq = ele.getPendingReq(dir);
-                if (pendingReq < min_Pending_req) {
-                    min_Pending_req = pendingReq;
-                    idleElevator = ele;
-                }
-            }
+        if (elevator == null) {
+            return false;
         }
 
-        return idleElevator.addReq(direction, reqFloor);
+        return elevator.addReq(direction, reqFloor);
     }
 
     public boolean elevatorCallFromPanel(int reqFloor, int ele_id) {
@@ -63,4 +53,81 @@ public class ElevatorControlService {
         return false;
     }
 
+    private Elevator selectElevator(Direction reqDirection, int reqFloor) {
+        Elevator best = null;
+        int bestDistance = Integer.MAX_VALUE;
+
+        // 1. Prefer idle elevators with no pending stops.
+        for (Elevator elevator : elevators) {
+            if (elevator.getState() == State.HALT
+                    && elevator.getDirection() == Direction.IDLE
+                    && elevator.getPendingRequestCount() == 0) {
+
+                int distance = Math.abs(
+                        elevator.getCurrFloor() - reqFloor);
+
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    best = elevator;
+                }
+            }
+        }
+
+        if (best != null) {
+            return best;
+        }
+
+        // 2. Prefer elevators already moving in the requested direction.
+        bestDistance = Integer.MAX_VALUE;
+
+        for (Elevator elevator : elevators) {
+            if (canServeRequest(elevator, reqDirection, reqFloor)) {
+                int distance = Math.abs(
+                        elevator.getCurrFloor() - reqFloor);
+
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    best = elevator;
+                }
+            }
+        }
+
+        if (best != null) {
+            return best;
+        }
+
+        // 3. Fallback: choose the elevator with the fewest pending stops.
+        int minPending = Integer.MAX_VALUE;
+
+        for (Elevator elevator : elevators) {
+            int pending = elevator.getPendingRequestCount();
+
+            if (pending < minPending) {
+                minPending = pending;
+                best = elevator;
+            }
+        }
+
+        return best;
+    }
+
+    private boolean canServeRequest(
+            Elevator elevator,
+            Direction reqDirection,
+            int reqFloor) {
+
+        if (elevator.getDirection() != reqDirection) {
+            return false;
+        }
+
+        if (reqDirection == Direction.UP) {
+            return reqFloor >= elevator.getCurrFloor();
+        }
+
+        if (reqDirection == Direction.DOWN) {
+            return reqFloor <= elevator.getCurrFloor();
+        }
+
+        return false;
+    }
 }

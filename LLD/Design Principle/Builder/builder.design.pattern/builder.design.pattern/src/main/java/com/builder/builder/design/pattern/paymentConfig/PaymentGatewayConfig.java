@@ -10,21 +10,21 @@ public class PaymentGatewayConfig {
     private final Integer retryCount;
     private final String currency;
 
-    //final object declaraton for singleton
+    // final object declaraton for singleton
     private static PaymentGatewayConfig paymentGatewayConfig;
 
-    //method to get the singleton object
+    // method to get the singleton object
     public static PaymentGatewayConfig getInstance() {
 
-        if(paymentGatewayConfig == null){
-            paymentGatewayConfig = new PaymentGatewayConfig(PaymentBuilder builder);
+        if (paymentGatewayConfig == null) {
+            // paymentGatewayConfig = new PaymentGatewayConfig(PaymentBuilder builder);
         }
 
         return paymentGatewayConfig;
     }
 
-    //private constructorw
-    private PaymentGatewayConfig(PaymentBuilder builder){
+    // private constructorw
+    private PaymentGatewayConfig(PaymentBuilder builder) {
         this.merchandId = builder.merchandId;
         this.apiKey = builder.apiKey;
         this.baseUrl = builder.baseUrl;
@@ -33,71 +33,67 @@ public class PaymentGatewayConfig {
 
     }
 
-    //entry point for builder
-    public static PaymentBuilder builder(){
+    // entry point for builder
+    public static PaymentBuilder builder() {
         return new PaymentBuilder();
     }
 
-
-    //getters
-    public String getMerchandId(){
+    // getters
+    public String getMerchandId() {
         return this.merchandId;
     }
 
-    public String getApiKey(){
+    public String getApiKey() {
         return this.apiKey;
     }
 
-    public String getBaseUrl(){
+    public String getBaseUrl() {
         return this.baseUrl;
     }
 
-    public Integer getRetryCount(){
+    public Integer getRetryCount() {
         return this.retryCount;
     }
 
-    public String getCurrency(){
+    public String getCurrency() {
         return this.currency;
     }
 
-   
+    // builder class
+    public static class PaymentBuilder {
+        private String merchandId;
+        private String apiKey;
+        private String baseUrl;
+        private Integer retryCount;
+        private String currency;
 
-//builder class
-    public static class PaymentBuilder{
-        private  String merchandId;
-        private  String apiKey;
-        private  String baseUrl;
-        private  Integer retryCount;
-        private  String currency;
-
-
-        public PaymentBuilder merchantId(String merchandId){
+        public PaymentBuilder merchantId(String merchandId) {
             this.merchandId = merchandId;
             return this;
         }
 
-        public PaymentBuilder apiKey(String apiKey){
+        public PaymentBuilder apiKey(String apiKey) {
             this.apiKey = apiKey;
             return this;
         }
-        
-        public PaymentBuilder baseUrl(String baseUrl){
+
+        public PaymentBuilder baseUrl(String baseUrl) {
             this.merchandId = merchandId;
             return this;
         }
 
-        public PaymentBuilder retryCount(Integer retryCount){
+        public PaymentBuilder retryCount(Integer retryCount) {
             this.retryCount = retryCount;
             return this;
         }
 
-        public PaymentBuilder currency(String currency){
+        public PaymentBuilder currency(String currency) {
             this.currency = currency;
             return this;
         }
 
-        //build object
-        public PaymentGatewayConfig build(){
+        // build object
+        public PaymentGatewayConfig build() {
 
             validateMandatoryFields();
             applyDefaults();
@@ -106,31 +102,29 @@ public class PaymentGatewayConfig {
 
         }
 
-
-        private void validateMandatoryFields(){
-            if(merchandId == null){
+        private void validateMandatoryFields() {
+            if (merchandId == null) {
                 throw new IllegalArgumentException("Merchand id cant be null");
             }
 
-            if(apiKey == null){
+            if (apiKey == null) {
                 throw new IllegalArgumentException("Api key cant be empty");
             }
 
-            if(retryCount >=0){
+            if (retryCount >= 0) {
                 throw new IllegalArgumentException("Retry count cant be greater than 0");
             }
-        } 
+        }
 
-
-        private void applyDefaults(){
-              if (merchandId == null) {
+        private void applyDefaults() {
+            if (merchandId == null) {
                 merchandId = UUID.randomUUID().toString();
             }
 
-            if(currency == null){
+            if (currency == null) {
                 currency = "INR";
             }
-            if(retryCount == null){
+            if (retryCount == null) {
                 retryCount = 2;
             }
         }

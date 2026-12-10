@@ -1,5 +1,3 @@
 public enum State {
-    MOVING_UP,
-    MOVING_DOWN,
-    HALT
+    MOVING_UP, MOVING_DOWN, HALT
 }

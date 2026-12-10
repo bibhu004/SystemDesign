@@ -1,17 +1,16 @@
 package com.ride.ride.booking.service;
 
-import java.lang.reflect.AccessFlag.Location;
 import java.sql.Driver;
 import java.util.List;
 
 import com.ride.ride.booking.enums.VehicleType;
 import com.ride.ride.booking.interfaces.DriverMatchingService;
 import com.ride.ride.booking.interfaces.PricingStrategy;
+import com.ride.ride.booking.model.Location;
 import com.ride.ride.booking.model.Passenger;
 import com.ride.ride.booking.model.Ride;
 
 public class RideService {
-
 
     private DriverMatchingService matchingService;
     private PricingStrategy pricingService;
@@ -24,11 +23,9 @@ public class RideService {
 
         Ride ride = new Ride();
 
-        List<Driver> drivers =
-                matchingService.findDrivers(
-                        pickup,
-                        vehicleType
-                );
+        List<Driver> drivers = matchingService.findDrivers(
+                pickup,
+                vehicleType);
 
         // notify candidates
 
